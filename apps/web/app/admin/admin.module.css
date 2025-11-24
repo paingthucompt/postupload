@@ -1,0 +1,141 @@
+.page {
+  display: grid;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  color: #e8f5ff;
+}
+
+.muted {
+  color: #9cb2c9;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(116, 238, 255, 0.35);
+  background: linear-gradient(120deg, rgba(52, 232, 247, 0.14), rgba(140, 255, 215, 0.1));
+  color: #e7fbff;
+  cursor: pointer;
+}
+
+.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cddaf0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: rgba(11, 16, 25, 0.7);
+  border: 1px solid rgba(116, 238, 255, 0.16);
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.32);
+}
+
+.cardTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #e8f5ff;
+  margin: 0 0 10px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #c7d9ec;
+  font-size: 14px;
+}
+
+.tag {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tagFail {
+  color: #ffb3c7;
+  border-color: rgba(255, 136, 136, 0.35);
+}
+
+.tagPending {
+  color: #b4f1ff;
+  border-color: rgba(116, 238, 255, 0.35);
+}
+
+.smallBtn {
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(116, 238, 255, 0.35);
+  background: rgba(116, 238, 255, 0.08);
+  color: #e7fbff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.queueRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.status {
+  font-size: 13px;
+  color: #9cb2c9;
+}
+
+.errorList {
+  display: grid;
+  gap: 10px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.errorItem {
+  padding: 10px;
+  background: rgba(34, 44, 63, 0.55);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.errorMeta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: #9cb2c9;
+}

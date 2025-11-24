@@ -1,0 +1,68 @@
+.panel {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  background: linear-gradient(145deg, rgba(17, 24, 46, 0.7), rgba(7, 9, 20, 0.85));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px at 10% 10%, rgba(93, 224, 255, 0.08), transparent),
+    radial-gradient(280px at 90% 0%, rgba(192, 132, 252, 0.08), transparent);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.header p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+}
+
+.action {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.action button,
+.action a {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.2s ease;
+}
+
+.action button:hover,
+.action a:hover {
+  transform: translateY(-1px);
+  border-color: rgba(93, 224, 255, 0.4);
+}

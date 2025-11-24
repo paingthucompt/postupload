@@ -1,0 +1,195 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.pulseRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.signal {
+  position: relative;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.signal strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.15rem;
+}
+
+.signal p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.signal[data-tone='good'] {
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.signal[data-tone='warn'] {
+  border-color: rgba(252, 211, 77, 0.4);
+}
+
+.spark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120px at 20% 10%, rgba(93, 224, 255, 0.08), transparent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.progressGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.progressBar {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  margin: 0.3rem 0;
+}
+
+.progressBar span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #5de0ff, #c084fc);
+  box-shadow: 0 0 20px rgba(93, 224, 255, 0.25);
+}
+
+.label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.progressGrid small {
+  color: var(--muted);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.queueList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.queueItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.queueTitle {
+  margin: 0 0 0.15rem;
+  font-weight: 600;
+}
+
+.queueItem small {
+  color: var(--muted);
+}
+
+.queueTime {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(93, 224, 255, 0.3);
+  background: rgba(93, 224, 255, 0.1);
+  color: #b9f3ff;
+  font-size: 0.85rem;
+}
+
+.sparkline {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(4px, 1fr));
+  align-items: end;
+  gap: 4px;
+  height: 120px;
+  margin-top: 0.5rem;
+}
+
+.sparkline span {
+  display: block;
+  width: 100%;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(180deg, #5de0ff, #2dd4bf);
+  box-shadow: 0 4px 16px rgba(45, 212, 191, 0.3);
+  animation: pulse 4s ease-in-out infinite alternate;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+}
+
+.logList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.logRow {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.action {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 640px) {
+  .sparkline {
+    grid-template-columns: repeat(10, minmax(4px, 1fr));
+  }
+}

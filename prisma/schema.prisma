@@ -1,0 +1,247 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Platform {
+  FACEBOOK
+  INSTAGRAM
+  TIKTOK
+  YOUTUBE
+}
+
+enum PostType {
+  TEXT
+  IMAGE
+  VIDEO
+  CAROUSEL
+  STORY
+  SHORT
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  SUCCESS
+  FAILED
+  RETRYING
+  CANCELLED
+}
+
+enum Role {
+  OWNER
+  EDITOR
+  PUBLISHER
+}
+
+model User {
+  id               String             @id @default(cuid())
+  email            String             @unique
+  name             String?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  connectedAccounts ConnectedAccount[]
+  channels         Channel[]
+  posts            Post[]
+  memberships      WorkspaceMembership[]
+  captionTemplates CaptionTemplate[]
+}
+
+model ConnectedAccount {
+  id                 String    @id @default(cuid())
+  provider           Platform
+  providerAccountId  String
+  accessToken        String
+  refreshToken       String?
+  expiresAt          DateTime?
+  scope              String?
+  metadata           Json?
+  userId             String
+  workspaceId        String?
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace          Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  channels           Channel[]
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([provider, providerAccountId])
+}
+
+model Channel {
+  id                 String     @id @default(cuid())
+  name               String
+  platform           Platform
+  externalId         String
+  userId             String
+  workspaceId        String?
+  connectedAccountId String?
+  pageAccessToken    String?
+  pageAccessTokenExpiresAt DateTime?
+  metadata           Json?
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace          Workspace?  @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  connectedAccount   ConnectedAccount? @relation(fields: [connectedAccountId], references: [id], onDelete: SetNull)
+  postTargets        PostTarget[]
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  @@unique([platform, externalId, workspaceId])
+}
+
+model Post {
+  id           String       @id @default(cuid())
+  title        String?
+  content      String
+  type         PostType
+  idempotencyKey String?    @unique
+  metadata     Json?
+  scheduledAt  DateTime?
+  publishedAt  DateTime?
+  status       JobStatus    @default(PENDING)
+  userId       String
+  workspaceId  String?
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace    Workspace?   @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  targets      PostTarget[]
+  mediaFiles   MediaFile[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model PostTarget {
+  id           String     @id @default(cuid())
+  postId       String
+  channelId    String
+  scheduledFor DateTime?
+  status       JobStatus  @default(PENDING)
+  priority     Int        @default(0)
+  queueJobId   String?
+  queueName    String?
+  jobMetadata  Json?
+  post         Post       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  channel      Channel    @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  publishLogs  PublishLog[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([postId, channelId])
+}
+
+model MediaFile {
+  id        String   @id @default(cuid())
+  postId    String?
+  workspaceId String?
+  url       String
+  bucket    String?
+  key       String?
+  mimeType  String?
+  size      Int?
+  durationSeconds Float?
+  checksum  String?
+  post      Post?    @relation(fields: [postId], references: [id], onDelete: SetNull)
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PublishLog {
+  id           String    @id @default(cuid())
+  postTargetId String
+  platform     Platform
+  status       JobStatus
+  attempt      Int       @default(1)
+  externalId   String?
+  message      String?
+  rawPayload   Json?
+  executedAt   DateTime  @default(now())
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  postTarget   PostTarget @relation(fields: [postTargetId], references: [id], onDelete: Cascade)
+}
+
+model Workspace {
+  id                  String                @id @default(cuid())
+  name                String
+  slug                String                @unique
+  stripeCustomerId    String?
+  stripeSubscriptionId String?
+  plan                String?
+  status              String?
+  members             WorkspaceMembership[]
+  channels            Channel[]
+  posts               Post[]
+  mediaFiles          MediaFile[]
+  connectedAccounts   ConnectedAccount[]
+  captionTemplates    CaptionTemplate[]
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+}
+
+model WorkspaceMembership {
+  id           String   @id @default(cuid())
+  userId       String
+  workspaceId  String
+  role         Role
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workspaceId])
+}
+
+model CaptionTemplate {
+  id          String    @id @default(cuid())
+  title       String
+  body        String
+  platform    Platform?
+  workspaceId String
+  userId      String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model EngagementSnapshot {
+  id          String    @id @default(cuid())
+  postId      String
+  channelId   String?
+  platform    Platform
+  metrics     Json
+  recordedAt  DateTime  @default(now())
+  post        Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  channel     Channel?  @relation(fields: [channelId], references: [id], onDelete: SetNull)
+}
+
+model OAuthState {
+  id        String   @id @default(cuid())
+  state     String   @unique
+  provider  String
+  userId    String?
+  createdAt DateTime @default(now())
+}
+
+model StripeEvent {
+  id        String   @id @default(cuid())
+  eventId   String   @unique
+  type      String
+  createdAt DateTime @default(now())
+}
+
+model BillingRecord {
+  id             String   @id @default(cuid())
+  eventId        String?
+  workspaceId    String?
+  subscriptionId String?
+  invoiceId      String?
+  planId         String?
+  periodEnd      DateTime?
+  createdAt      DateTime @default(now())
+
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+}

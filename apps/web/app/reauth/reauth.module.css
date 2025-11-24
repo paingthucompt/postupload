@@ -1,0 +1,23 @@
+.wrap {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(74, 171, 255, 0.14), transparent 35%),
+    radial-gradient(circle at 80% 10%, rgba(255, 115, 182, 0.16), transparent 28%),
+    #030712f0;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+}
